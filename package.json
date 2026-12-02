@@ -21,15 +21,15 @@
     "check": "pnpm format:check && pnpm lint && pnpm typecheck"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.119.0",
-    "@upstash/ratelimit": "^2.2.1",
-    "@upstash/redis": "^1.41.0",
+    "@supabase/supabase-js": "^2.119.2",
+    "@upstash/ratelimit": "^2.2.2",
+    "@upstash/redis": "^1.41.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.0",
     "idb-keyval": "^6.3.0",
-    "lucide-react": "^1.75.0",
+    "lucide-react": "^1.80.0",
     "next": "^16.4.6",
-    "next-intl": "^4.15.1",
+    "next-intl": "^4.16.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "^0.35.5",
@@ -39,9 +39,9 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.65.1",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.12",
-    "@types/node": "^22.20.5",
-    "@types/react": "^19.3.0",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^10.15.0",
@@ -52,6 +52,6 @@
     "jsdom": "^31.0.1",
     "prettier": "3.10.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
