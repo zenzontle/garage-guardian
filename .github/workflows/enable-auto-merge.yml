@@ -14,7 +14,7 @@ jobs:
   auto-merge:
     name: Auto-merge
     # Turned off for PRs that touch a path in .github/CODEOWNERS; see REVIEW.md.
-    uses: zenzontle/workflows/.github/workflows/auto-merge.yml@1303ca37fca33705296809e290a4699d0fac3435 # main
+    uses: zenzontle/workflows/.github/workflows/auto-merge.yml@8f39be0f6f34efa530f9336ee3b6806180e106de # main
     permissions:
       contents: write
       pull-requests: write

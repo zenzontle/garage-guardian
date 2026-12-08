@@ -9,7 +9,7 @@ permissions:
 jobs:
   ci:
     name: CI
-    uses: zenzontle/workflows/.github/workflows/code-quality.yml@1303ca37fca33705296809e290a4699d0fac3435 # main
+    uses: zenzontle/workflows/.github/workflows/code-quality.yml@8f39be0f6f34efa530f9336ee3b6806180e106de # main
     with:
       e2e: true
       # No Supabase variables are set, so the build runs in local prototype mode.
