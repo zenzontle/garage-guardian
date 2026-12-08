@@ -6,8 +6,10 @@ import { LocaleSelector } from '../i18n/locale-selector';
 import { useDisplay } from '@/i18n/use-display';
 import { todayISO } from '@/lib/utils/today-iso';
 import type { Page } from './garage-navigation';
-import type { RefObject } from 'react';
+import { useSyncExternalStore, type RefObject } from 'react';
 import { GarageProfile } from './garage-profile';
+
+const subscribeNever = () => () => {};
 
 export function GarageTopbar({
   page,
@@ -25,6 +27,8 @@ export function GarageTopbar({
 }) {
   const t = useTranslations();
   const { displayDate } = useDisplay();
+  // The server renders in UTC; the visitor's "today" is only known in the browser.
+  const today = useSyncExternalStore(subscribeNever, todayISO, () => null);
   return (
     <header className="topbar">
       <button
@@ -66,7 +70,7 @@ export function GarageTopbar({
         {!loading && <LocaleSelector />}
         <span className="today-pill">
           <CalendarDays size={15} />
-          {displayDate(todayISO())}
+          {today && displayDate(today)}
         </span>
         {loading ? <span className="skeleton avatar" aria-hidden="true" /> : <GarageProfile />}
       </div>
