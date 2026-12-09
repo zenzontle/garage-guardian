@@ -27,10 +27,3 @@ trustPolicyExclude:
 allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
-
-# GHSA-g3hv-75wg-m249: no typescript-eslint release allows a patched minimatch yet.
-# Dev-only. Remove once typescript-eslint accepts minimatch >=11.0.1; review by 2026-12-09.
-overrides:
-  '@typescript-eslint/typescript-estree>minimatch': ^11.0.1
-  'eslint>minimatch': ^11.0.1
-  '@eslint/config-array>minimatch': ^11.0.1
