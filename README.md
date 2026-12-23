@@ -19,7 +19,7 @@ A private, responsive car maintenance tracker. Record multiple cars and service 
 
 ## Run locally
 
-Use Node.js 22 and pnpm 12.6.0, pinned in `package.json`.
+Use Node.js 22 and pnpm 12.29.0, pinned in `package.json`.
 
 ```powershell
 pnpm install --frozen-lockfile
