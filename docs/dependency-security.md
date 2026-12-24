@@ -4,13 +4,13 @@ Use Node.js 22 and pnpm 12.29.0, pinned in `package.json`. CI reads the same pnp
 
 ## Install policy
 
-`pnpm-workspace.yaml` applies the [pnpm supply-chain mitigations](https://pnpm.io/supply-chain-security) to local and CI installs. Releases must be at least one week old; missing publication dates or a range with no eligible release fail installation. Transitive Git/tarball dependencies are blocked, and `trustPolicy: no-downgrade` rejects a release whose publishing trust is lower than an earlier release. Frozen installs keep these checks enabled. Three existing releases without provenance have exact-version trust exceptions recorded in the configuration; their registry integrity hashes match the committed lockfile. Review these exceptions when updating the affected dependencies.
+`pnpm-workspace.yaml` applies the [pnpm supply-chain mitigations](https://pnpm.io/supply-chain-security) to local and CI installs. Releases must be at least one week old; missing publication dates or a range with no eligible release fail installation. Transitive Git/tarball dependencies are blocked, and `trustPolicy: no-downgrade` rejects a release whose publishing trust is lower than an earlier release. Frozen installs keep these checks enabled. Two existing releases without provenance, `eslint-import-resolver-typescript@3.10.1` and `undici-types@6.21.0`, have exact-version trust exceptions recorded in the configuration; their registry integrity hashes match the committed lockfile. Review these exceptions when updating the affected dependencies.
 
 ## Install scripts
 
-During ordinary local installs, dependency install scripts run only for the reviewed `esbuild@0.28.2` and `unrs-resolver@1.12.2` versions that prepare native tooling. `@parcel/watcher` and `@swc/core` scripts remain denied. An unreviewed script fails an ordinary local install. Both CI jobs install with `--ignore-scripts` to skip all install scripts; CI does not enforce the unreviewed-script failure check.
+No dependency install script is approved to run. `allowBuilds` in `pnpm-workspace.yaml` denies the `@parcel/watcher` and `@swc/core` scripts, which were reviewed and are not needed. An unreviewed script fails an ordinary local install. All CI jobs that install dependencies use `--ignore-scripts` to skip all install scripts; CI does not enforce the unreviewed-script failure check.
 
-When updating an approved package, inspect its install script and any helpers it invokes before changing its version in `allowBuilds`. Keep optional dependencies enabled so the tooling can use the native binaries recorded in the lockfile.
+Before approving a script in `allowBuilds`, inspect it and any helpers it invokes, and approve only the exact version reviewed. Repeat the review when updating an approved package. Keep optional dependencies enabled so the tooling can use the native binaries recorded in the lockfile.
 
 ## Changing dependencies
 
