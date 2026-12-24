@@ -1,6 +1,6 @@
 # Dependency security
 
-Use Node.js 22 and pnpm 12.6.0, pinned in `package.json`. CI reads the same pnpm pin.
+Use Node.js 22 and pnpm 12.29.0, pinned in `package.json`. CI reads the same pnpm pin.
 
 ## Install policy
 
